@@ -742,13 +742,25 @@
     el.className = 'repo-status';
     el.innerHTML = '<span class="dot"></span>'; el.title='检查中…';
     var h = link.querySelector('.repo-name') || link; h.appendChild(el);
+    var key='repo-status:'+m[1]+'/'+m[2];
+    function show(state){
+      if(state==='ok'){ el.className='repo-status ok'; el.title='仓库还在'; }
+      else if(state==='gone'){ el.className='repo-status gone'; el.title='仓库已不存在'; }
+      else { el.title='暂时查不到（GitHub 限流，稍后再看）'; }
+    }
+    var cached=null;
+    try{ cached=JSON.parse(localStorage.getItem(key)||'null'); }catch(e){}
+    if(cached && Date.now()-cached.t < 6*3600*1000){ show(cached.s); return; }
+    if(cached) show(cached.s);
     fetch('https://api.github.com/repos/' + m[1] + '/' + m[2].replace(/\.git$/,''))
       .then(function(r){
-        if(r.status === 200){ el.className='repo-status ok'; el.title='仓库还在'; }
-        else if(r.status === 404){ el.className='repo-status gone'; el.title='仓库已不存在'; }
-        else { el.title='暂时查不到'; }
+        var state = r.status===200 ? 'ok' : (r.status===404 ? 'gone' : null);
+        if(state){
+          show(state);
+          try{ localStorage.setItem(key, JSON.stringify({s:state,t:Date.now()})); }catch(e){}
+        } else if(!cached){ show(null); }
       })
-      .catch(function(){ el.title='暂时查不到'; });
+      .catch(function(){ if(!cached) show(null); });
   });
 })();
 </script>
