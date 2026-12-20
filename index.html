@@ -248,6 +248,11 @@
     .repo-status .dot{width:10px;height:10px;border-radius:50%;background:#eab308;box-shadow:0 0 0 3px rgba(234,179,8,.18)}
     .repo-status.ok .dot{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
     .repo-status.gone .dot{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.18)}
+  
+    .filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 4px}
+    .filter-btn{border:1px solid var(--border,#e5e7eb);background:var(--card,#fff);color:inherit;border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer}
+    .filter-btn.active{background:var(--accent,#cf222e);border-color:var(--accent,#cf222e);color:#fff}
+    .card[hidden]{display:none}
   </style>
   </head>
   <body>
@@ -260,6 +265,16 @@
         <span class="count"><span class="dot"></span>18 个仓库</span>
       </header>
 
+      
+      <nav class="filters" aria-label="按平台筛选">
+        <button class="filter-btn active" type="button" data-filter="all">全部</button>
+        <button class="filter-btn" type="button" data-filter="Android TV">Android TV</button>
+        <button class="filter-btn" type="button" data-filter="安卓">安卓手机</button>
+        <button class="filter-btn" type="button" data-filter="Windows">Windows</button>
+        <button class="filter-btn" type="button" data-filter="macOS">macOS</button>
+        <button class="filter-btn" type="button" data-filter="iOS">iOS</button>
+        <button class="filter-btn" type="button" data-filter="Linux">Linux</button>
+      </nav>
       <section class="grid" aria-label="仓库列表">
         <article class="card" style="--accent:#cf222e;--accent-soft:rgba(207,34,46,.12)">
           <div class="card-top">
@@ -704,6 +719,28 @@
         else { el.title='暂时查不到'; }
       })
       .catch(function(){ el.title='暂时查不到'; });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.filter-btn');
+  var cards=document.querySelectorAll('.card');
+  btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      btns.forEach(function(b){b.classList.remove('active')});
+      btn.classList.add('active');
+      var f=btn.getAttribute('data-filter');
+      cards.forEach(function(card){
+        if(f==='all'){card.hidden=false;return;}
+        var tags=card.querySelector('.supports');
+        var text=tags?tags.textContent:'';
+        // 安卓手机: 含安卓/Android 但不只是 Android TV
+        var show = f==='安卓' ? /安卓|Android(?! TV)/.test(text.replace(/Android TV/g,'')) : text.indexOf(f)>-1;
+        card.hidden=!show;
+      });
+    });
   });
 })();
 </script>
