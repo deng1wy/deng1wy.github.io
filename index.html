@@ -253,6 +253,18 @@
     .filter-btn{border:1px solid var(--border,#e5e7eb);background:var(--card,#fff);color:inherit;border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer}
     .filter-btn.active{background:var(--accent,#cf222e);border-color:var(--accent,#cf222e);color:#fff}
     .card[hidden]{display:none}
+  
+    .share-btn{border:1px solid var(--accent,#cf222e);background:var(--accent,#cf222e);color:#fff;border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer}
+    .share-dialog{border:1px solid var(--border,#e5e7eb);border-radius:16px;padding:24px;max-width:420px;width:calc(100% - 40px);background:var(--card,#fff);color:inherit}
+    .share-dialog::backdrop{background:rgba(0,0,0,.45)}
+    .share-dialog h3{margin:0 0 6px;font-size:18px}
+    .share-dialog p{color:var(--muted,#6b7280);font-size:13px;margin:0 0 14px}
+    .share-dialog label{display:block;font-size:13px;margin:12px 0 5px}
+    .share-dialog input,.share-dialog select{width:100%;padding:9px 11px;border:1px solid var(--border,#e5e7eb);border-radius:9px;background:transparent;color:inherit;font-size:14px;box-sizing:border-box}
+    .share-actions{display:flex;gap:8px;margin-top:20px}
+    .share-actions button{flex:1;padding:10px;border-radius:9px;cursor:pointer;font-size:14px}
+    .share-submit{border:1px solid var(--accent,#cf222e);background:var(--accent,#cf222e);color:#fff}
+    .share-cancel{border:1px solid var(--border,#e5e7eb);background:transparent;color:inherit}
   </style>
   </head>
   <body>
@@ -274,6 +286,7 @@
         <button class="filter-btn" type="button" data-filter="macOS">macOS</button>
         <button class="filter-btn" type="button" data-filter="iOS">iOS</button>
         <button class="filter-btn" type="button" data-filter="Linux">Linux</button>
+        <button class="share-btn" type="button" id="shareOpen">+ 分享仓库</button>
       </nav>
       <section class="grid" aria-label="仓库列表">
         <article class="card" style="--accent:#cf222e;--accent-soft:rgba(207,34,46,.12)">
@@ -668,6 +681,25 @@
       </section>
 
       <footer>想加新仓库，把链接发给 Muse 就行。</footer>
+    
+      <dialog class="share-dialog" id="shareDialog">
+        <h3>分享仓库</h3>
+        <p>填好后会打开 GitHub 提交页，确认发送即可。站长审核后会加到卡片里。</p>
+        <label>仓库链接 *</label>
+        <input id="shareUrl" type="url" placeholder="https://github.com/作者/仓库">
+        <label>中文名（可选）</label>
+        <input id="shareName" type="text" placeholder="比如：红果TV">
+        <label>适用平台</label>
+        <select id="sharePlatform">
+          <option>不确定</option><option>Android TV</option><option>安卓手机</option>
+          <option>Windows</option><option>macOS</option><option>iOS</option>
+          <option>Linux</option><option>多平台</option>
+        </select>
+        <div class="share-actions">
+          <button class="share-cancel" type="button" id="shareCancel">取消</button>
+          <button class="share-submit" type="button" id="shareSubmit">提交分享</button>
+        </div>
+      </dialog>
     </main>
 
     <script>
@@ -741,6 +773,26 @@
         card.hidden=!show;
       });
     });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var dlg=document.getElementById('shareDialog');
+  var openBtn=document.getElementById('shareOpen');
+  if(!dlg||!openBtn) return;
+  openBtn.addEventListener('click',function(){dlg.showModal()});
+  document.getElementById('shareCancel').addEventListener('click',function(){dlg.close()});
+  document.getElementById('shareSubmit').addEventListener('click',function(){
+    var url=document.getElementById('shareUrl').value.trim();
+    if(!url){alert('请先填仓库链接');return;}
+    var name=document.getElementById('shareName').value.trim();
+    var plat=document.getElementById('sharePlatform').value;
+    var title='网友分享仓库：'+(name||url);
+    var body='仓库链接：'+url+'\n中文名：'+(name||'（未填）')+'\n适用平台：'+plat;
+    window.open('https://github.com/deng1wy/deng1wy.github.io/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body),'_blank');
+    dlg.close();
   });
 })();
 </script>
