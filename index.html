@@ -839,7 +839,7 @@
         var tags=card.querySelector('.supports');
         var text=tags?tags.textContent:'';
         // 安卓手机: 含安卓/Android 但不只是 Android TV
-        var show = f==='安卓' ? /安卓|Android(?! TV)/.test(text.replace(/Android TV/g,'')) : text.indexOf(f)>-1;
+        var show = f==='安卓' ? /安卓|Android(?! TV)/.test(text.replace(/Android TV/g,'').replace(/安卓\s*\d+(\.\d+)?\+?/g,'')) : text.indexOf(f)>-1;
         card.hidden=!show;
       });
     });
