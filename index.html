@@ -826,7 +826,7 @@
         range.selectNodeContents(text);
         textWidth=range.getBoundingClientRect().width;
       }
-      if(text && avail>0 && textWidth>avail-1){
+      if(text && avail>0 && textWidth>avail+2){
         var copy=text.cloneNode(true);
         copy.setAttribute('aria-hidden','true');
         track.appendChild(copy);
