@@ -243,8 +243,9 @@
         .card:hover { transform: none; }
       }
     
-    .repo-name{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .repo-status{display:inline-flex;align-items:center;flex:none;margin-left:auto}
+    .repo-name{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .latest-version{display:inline-flex;align-items:center;flex:none;margin-left:auto;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;font-weight:650;line-height:1.35;color:var(--muted);background:var(--chip);border-radius:999px;padding:4px 10px}
+    .repo-status{display:inline-flex;align-items:center;flex:none}
     .repo-status .dot{width:10px;height:10px;border-radius:50%;background:#eab308;box-shadow:0 0 0 3px rgba(234,179,8,.18)}
     .repo-status.ok .dot{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
     .repo-status.gone .dot{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.18)}
@@ -797,30 +798,57 @@
   document.querySelectorAll('.repo-link[href*="github.com/"]').forEach(function(link){
     var m = link.href.match(/github\.com\/([^/]+)\/([^/?#]+)/);
     if(!m) return;
-    var card = link.closest('article,section,div') || link.parentElement;
-    var el = document.createElement('div');
+    var owner=m[1], repo=m[2].replace(/\.git$/,'');
+    var h = link.querySelector('.repo-name') || link;
+    var ver = document.createElement('span');
+    ver.className='latest-version';
+    ver.textContent='最新版 …';
+    ver.title='正在查询最新版本号';
+    h.appendChild(ver);
+    var el = document.createElement('span');
     el.className = 'repo-status';
     el.innerHTML = '<span class="dot"></span>'; el.title='检查中…';
-    var h = link.querySelector('.repo-name') || link; h.appendChild(el);
-    var key='repo-status:'+m[1]+'/'+m[2];
-    function show(state){
-      if(state==='ok'){ el.className='repo-status ok'; el.title='仓库还在'; }
-      else if(state==='gone'){ el.className='repo-status gone'; el.title='仓库已不存在'; }
-      else { el.title='暂时查不到（GitHub 限流，稍后再看）'; }
+    h.appendChild(el);
+    var key='repo-info:'+owner+'/'+repo;
+    function show(info){
+      if(info.s==='ok'){ el.className='repo-status ok'; el.title='仓库还在'; }
+      else if(info.s==='gone'){ el.className='repo-status gone'; el.title='仓库已不存在'; }
+      else { el.className='repo-status'; el.title='暂时查不到（GitHub 限流，稍后再看）'; }
+      if(info.v){ ver.textContent='最新版 '+info.v; ver.title='最新发行版：'+info.v; }
+      else if(info.s==='gone'){ ver.textContent='最新版 —'; ver.title='仓库已不存在'; }
+      else if(info.s==='ok'){ ver.textContent='暂无发行版'; ver.title='这个仓库还没有发布发行版'; }
+      else { ver.textContent='最新版 —'; ver.title='暂时查不到（GitHub 限流，稍后再看）'; }
+    }
+    function save(info){
+      show(info);
+      try{ localStorage.setItem(key, JSON.stringify({s:info.s,v:info.v||null,t:Date.now()})); }catch(e){}
     }
     var cached=null;
     try{ cached=JSON.parse(localStorage.getItem(key)||'null'); }catch(e){}
-    if(cached && Date.now()-cached.t < 6*3600*1000){ show(cached.s); return; }
-    if(cached) show(cached.s);
-    fetch('https://api.github.com/repos/' + m[1] + '/' + m[2].replace(/\.git$/,''))
+    if(cached && Date.now()-cached.t < 6*3600*1000){ show(cached); return; }
+    if(cached) show(cached);
+    var api='https://api.github.com/repos/'+owner+'/'+repo;
+    fetch(api+'/releases/latest')
       .then(function(r){
-        var state = r.status===200 ? 'ok' : (r.status===404 ? 'gone' : null);
-        if(state){
-          show(state);
-          try{ localStorage.setItem(key, JSON.stringify({s:state,t:Date.now()})); }catch(e){}
-        } else if(!cached){ show(null); }
+        if(r.status===200){
+          return r.json().then(function(d){ save({s:'ok',v:d.tag_name||d.name||null}); });
+        }
+        if(r.status!==404){ if(!cached) show({s:null,v:null}); return; }
+        // 没有最新发行版，或仓库已不存在：再查仓库本身区分
+        return fetch(api).then(function(r2){
+          if(r2.status===404){ save({s:'gone',v:null}); return; }
+          if(r2.status!==200){ if(!cached) show({s:null,v:null}); return; }
+          // 仓库还在：看看有没有预发布版
+          return fetch(api+'/releases?per_page=1').then(function(r3){
+            if(r3.status!==200){ if(!cached) show({s:null,v:null}); return; }
+            return r3.json().then(function(list){
+              var v=(list&&list.length)?(list[0].tag_name||list[0].name||null):null;
+              save({s:'ok',v:v});
+            });
+          });
+        });
       })
-      .catch(function(){ if(!cached) show(null); });
+      .catch(function(){ if(!cached) show({s:null,v:null}); });
   });
 })();
 </script>
