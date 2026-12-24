@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>音源仓库 · 洛雪 & MusicFree</title>
+    <style>
+      :root {
+        --bg: #eef1f4;
+        --card: #ffffff;
+        --ink: #151a1e;
+        --muted: #5f6b74;
+        --line: #dde3e8;
+        --chip: #e7ecef;
+        --shadow: 0 1px 2px rgba(21, 26, 30, .05), 0 10px 28px -18px rgba(21, 26, 30, .35);
+        --shadow-hover: 0 2px 4px rgba(21, 26, 30, .06), 0 18px 36px -18px rgba(21, 26, 30, .4);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1114;
+          --card: #161c20;
+          --ink: #eef2f4;
+          --muted: #9aa7b0;
+          --line: #283137;
+          --chip: #212a30;
+          --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 28px -18px rgba(0, 0, 0, .8);
+          --shadow-hover: 0 2px 4px rgba(0, 0, 0, .45), 0 18px 36px -18px rgba(0, 0, 0, .9);
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Noto Sans SC", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 40px 20px 56px;
+      }
+      header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 26px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(30px, 6vw, 42px);
+        line-height: 1.15;
+        letter-spacing: .01em;
+        font-weight: 750;
+      }
+      .sub {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .count {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--chip);
+        color: var(--muted);
+        border-radius: 999px;
+        padding: 7px 13px;
+        font-size: 13.5px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .count .dot {
+        width: 7px; height: 7px; border-radius: 50%;
+        background: #2da44e;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 22px 22px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+      }
+      @media (hover: hover) {
+        .card:hover {
+          transform: translateY(-3px);
+          box-shadow: var(--shadow-hover);
+          border-color: var(--accent);
+        }
+      }
+      .card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .avatar {
+        width: 52px; height: 52px;
+        border-radius: 14px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .avatar svg { width: 27px; height: 27px; }
+      .platform {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        font-weight: 650;
+        color: var(--muted);
+        background: var(--chip);
+        border-radius: 999px;
+        padding: 5px 10px;
+      }
+      .platform svg { width: 14px; height: 14px; fill: currentColor; }
+      .repo-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        border-radius: 8px;
+      }
+      .repo-link:focus-visible, .btn:focus-visible {
+        outline: 2px solid var(--accent, #2f81f7);
+        outline-offset: 3px;
+      }
+      .repo-name {
+        margin: 0;
+        font-size: 23px;
+        font-weight: 720;
+        line-height: 1.25;
+        word-break: break-word;
+      }
+      .owner {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+      .path {
+        margin: 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13px;
+        color: var(--muted);
+        background: var(--chip);
+        border-radius: 9px;
+        padding: 9px 11px;
+        word-break: break-all;
+        line-height: 1.5;
+      }
+      .supports {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .supports-label {
+        font-size: 12.5px;
+        font-weight: 650;
+        color: var(--muted);
+        margin-right: 2px;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: var(--accent-soft);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: 12.5px;
+        font-weight: 650;
+        line-height: 1.35;
+      }
+      .tag svg {
+        width: 14px; height: 14px;
+        color: var(--accent);
+        flex: none;
+      }
+      .actions {
+        margin-top: auto;
+        display: flex;
+        gap: 10px;
+      }
+      .btn {
+        min-height: 44px;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 650;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        cursor: pointer;
+        text-decoration: none;
+        font-family: inherit;
+        padding: 0 16px;
+        transition: filter .15s ease, background .15s ease;
+      }
+      .btn-open {
+        flex: 1;
+        background: var(--accent);
+        color: #fff;
+        border: 1px solid transparent;
+      }
+      .btn-open:hover { filter: brightness(1.08); }
+      .btn-open svg { width: 15px; height: 15px; }
+      .btn-copy {
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid var(--line);
+      }
+      .btn-copy:hover { color: var(--ink); border-color: var(--muted); }
+      .btn-copy.copied { color: #2da44e; border-color: #2da44e; }
+      footer {
+        margin-top: 28px;
+        color: var(--muted);
+        font-size: 13.5px;
+        text-align: center;
+      }
+      @media (max-width: 560px) {
+        main { padding: 28px 16px 44px; }
+        .card { padding: 20px 18px 16px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card, .btn { transition: none; }
+        .card:hover { transform: none; }
+      }
+    
+    .repo-name{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .latest-version{display:inline-flex;align-items:center;flex:none;margin-left:auto;max-width:46%;overflow:hidden;white-space:nowrap;font-size:12.5px;font-weight:650;line-height:1.35;color:var(--muted);background:var(--chip);border-radius:999px;padding:4px 10px}
+    .lv-track{display:inline-flex;gap:28px;white-space:nowrap;will-change:transform}
+    .latest-version.scrolling .lv-track{animation:lv-scroll var(--lv-duration,8s) linear infinite}
+    @keyframes lv-scroll{to{transform:translateX(calc(-50% - 14px))}}
+    .repo-status{display:inline-flex;align-items:center;flex:none}
+    .repo-status .dot{width:10px;height:10px;border-radius:50%;background:#eab308;box-shadow:0 0 0 3px rgba(234,179,8,.18)}
+    .repo-status.ok .dot{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+    .repo-status.gone .dot{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.18)}
+  
+    .filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 4px}
+    .filter-btn{border:1px solid var(--border,#e5e7eb);background:var(--card,#fff);color:inherit;border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer}
+    .filter-btn.active{background:var(--accent,#cf222e);border-color:var(--accent,#cf222e);color:#fff}
+    .card[hidden]{display:none}
+  
+    .share-btn{margin-left:auto;border:1px solid var(--accent,#cf222e);background:var(--accent,#cf222e);color:#fff;border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer}
+    .share-dialog{border:1px solid var(--border,#e5e7eb);border-radius:16px;padding:24px;max-width:420px;width:calc(100% - 40px);background:var(--card,#fff);color:inherit}
+    .share-dialog::backdrop{background:rgba(0,0,0,.45)}
+    .share-dialog h3{margin:0 0 6px;font-size:18px}
+    .share-dialog p{color:var(--muted,#6b7280);font-size:13px;margin:0 0 14px}
+    .share-dialog label{display:block;font-size:13px;margin:12px 0 5px}
+    .share-dialog input,.share-dialog select{width:100%;padding:9px 11px;border:1px solid var(--border,#e5e7eb);border-radius:9px;background:transparent;color:inherit;font-size:14px;box-sizing:border-box}
+    .share-actions{display:flex;gap:8px;margin-top:20px}
+    .share-actions button{flex:1;padding:10px;border-radius:9px;cursor:pointer;font-size:14px}
+    .share-submit{border:1px solid var(--accent,#cf222e);background:var(--accent,#cf222e);color:#fff}
+    .share-cancel{border:1px solid var(--border,#e5e7eb);background:transparent;color:inherit}
+  </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>音源仓库 · 洛雪 &amp; MusicFree</h1>
+          <p class="sub">收集 GitHub 上的洛雪 LX 与 MusicFree 音源，点开卡片直达仓库。</p>
+        </div>
+        <span class="count"><span class="dot"></span>21 个仓库</span>
+      </header>
+
+      <nav class="filters" aria-label="按播放器筛选">
+        <button class="filter-btn active" type="button" data-filter="all">全部</button>
+        <button class="filter-btn" type="button" data-filter="洛雪">洛雪 LX</button>
+        <button class="filter-btn" type="button" data-filter="MusicFree">MusicFree</button>
+        <a class="filter-btn" href="index.html" style="text-decoration:none">红果仓库</a>
+        <button class="share-btn" type="button" id="shareOpen">+ 分享音源</button>
+      </nav>
+      <section class="grid" aria-label="音源仓库列表">
+        <article class="card" style="--accent:#7c3aed;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/pdone/lx-music-source" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">洛雪音乐源</h2>
+            <p class="owner">pdone</p>
+          </a>
+          <div class="supports" aria-label="适用：洛雪 LX">
+            <span class="supports-label">适用</span><span class="tag">洛雪 LX</span>
+          </div>
+          <p class="path">github.com/pdone/lx-music-source</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/pdone/lx-music-source" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/pdone/lx-music-source">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#db2777;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/guoyue2010/lxmusic-" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">洛雪全网音源</h2>
+            <p class="owner">guoyue2010</p>
+          </a>
+          <div class="supports" aria-label="适用：洛雪 LX">
+            <span class="supports-label">适用</span><span class="tag">洛雪 LX</span>
+          </div>
+          <p class="path">github.com/guoyue2010/lxmusic-</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/guoyue2010/lxmusic-" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/guoyue2010/lxmusic-">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#0891b2;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/Huibq/keep-alive" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">keep-alive 音源</h2>
+            <p class="owner">Huibq</p>
+          </a>
+          <div class="supports" aria-label="适用：洛雪 LX、MusicFree">
+            <span class="supports-label">适用</span><span class="tag">洛雪 LX</span><span class="tag">MusicFree</span>
+          </div>
+          <p class="path">github.com/Huibq/keep-alive</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/Huibq/keep-alive" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/Huibq/keep-alive">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#ea580c;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/Macrohard0001/lx-ikun-music-sources" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">LX & IKUN 音源收集</h2>
+            <p class="owner">Macrohard0001</p>
+          </a>
+          <div class="supports" aria-label="适用：洛雪 LX">
+            <span class="supports-label">适用</span><span class="tag">洛雪 LX</span>
+          </div>
+          <p class="path">github.com/Macrohard0001/lx-ikun-music-sources</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/Macrohard0001/lx-ikun-music-sources" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/Macrohard0001/lx-ikun-music-sources">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#0f766e;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/xxnuo/MusicFreePluginsHub" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">MusicFree 插件中心</h2>
+            <p class="owner">xxnuo</p>
+          </a>
+          <div class="supports" aria-label="适用：MusicFree">
+            <span class="supports-label">适用</span><span class="tag">MusicFree</span>
+          </div>
+          <p class="path">github.com/xxnuo/MusicFreePluginsHub</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/xxnuo/MusicFreePluginsHub" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/xxnuo/MusicFreePluginsHub">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#2563eb;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/maotoumao/MusicFreePlugins" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">MusicFree 官方插件</h2>
+            <p class="owner">maotoumao</p>
+          </a>
+          <div class="supports" aria-label="适用：MusicFree">
+            <span class="supports-label">适用</span><span class="tag">MusicFree</span>
+          </div>
+          <p class="path">github.com/maotoumao/MusicFreePlugins</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/maotoumao/MusicFreePlugins" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/maotoumao/MusicFreePlugins">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#b45309;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/wzh15802/lxmusic" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">洛雪 & MusicFree 音源</h2>
+            <p class="owner">wzh15802</p>
+          </a>
+          <div class="supports" aria-label="适用：洛雪 LX、MusicFree">
+            <span class="supports-label">适用</span><span class="tag">洛雪 LX</span><span class="tag">MusicFree</span>
+          </div>
+          <p class="path">github.com/wzh15802/lxmusic</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/wzh15802/lxmusic" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/wzh15802/lxmusic">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#e11d48;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/ZxwyWebSite/lx-source" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">洛雪自定义解析源</h2>
+            <p class="owner">ZxwyWebSite</p>
+          </a>
+          <div class="supports" aria-label="适用：洛雪 LX">
+            <span class="supports-label">适用</span><span class="tag">洛雪 LX</span>
+          </div>
+          <p class="path">github.com/ZxwyWebSite/lx-source</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/ZxwyWebSite/lx-source" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/ZxwyWebSite/lx-source">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#7c3aed;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/skxingyu/lx_music-" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">洛雪音源</h2>
+            <p class="owner">skxingyu</p>
+          </a>
+          <div class="supports" aria-label="适用：洛雪 LX">
+            <span class="supports-label">适用</span><span class="tag">洛雪 LX</span>
+          </div>
+          <p class="path">github.com/skxingyu/lx_music-</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/skxingyu/lx_music-" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/skxingyu/lx_music-">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#db2777;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/xzh767/lxmusic-source-all" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">洛雪音源汇总</h2>
+            <p class="owner">xzh767</p>
+          </a>
+          <div class="supports" aria-label="适用：洛雪 LX">
+            <span class="supports-label">适用</span><span class="tag">洛雪 LX</span>
+          </div>
+          <p class="path">github.com/xzh767/lxmusic-source-all</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/xzh767/lxmusic-source-all" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/xzh767/lxmusic-source-all">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#0891b2;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/hebijunge/musicfree-plugins" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">MusicFree 插件订阅站</h2>
+            <p class="owner">hebijunge</p>
+          </a>
+          <div class="supports" aria-label="适用：洛雪 LX、MusicFree">
+            <span class="supports-label">适用</span><span class="tag">洛雪 LX</span><span class="tag">MusicFree</span>
+          </div>
+          <p class="path">github.com/hebijunge/musicfree-plugins</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/hebijunge/musicfree-plugins" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/hebijunge/musicfree-plugins">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#ea580c;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/cdyUuu/lx-music-xinghai-source" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">星海音乐源</h2>
+            <p class="owner">cdyUuu</p>
+          </a>
+          <div class="supports" aria-label="适用：洛雪 LX">
+            <span class="supports-label">适用</span><span class="tag">洛雪 LX</span>
+          </div>
+          <p class="path">github.com/cdyUuu/lx-music-xinghai-source</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/cdyUuu/lx-music-xinghai-source" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/cdyUuu/lx-music-xinghai-source">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#0f766e;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/piko017/-LX-luoxue_yinyuan" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">洛雪 LX 音源</h2>
+            <p class="owner">piko017</p>
+          </a>
+          <div class="supports" aria-label="适用：洛雪 LX">
+            <span class="supports-label">适用</span><span class="tag">洛雪 LX</span>
+          </div>
+          <p class="path">github.com/piko017/-LX-luoxue_yinyuan</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/piko017/-LX-luoxue_yinyuan" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/piko017/-LX-luoxue_yinyuan">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#2563eb;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/qwerwhr/musicfree-plugins" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">MusicFree 插件订阅源</h2>
+            <p class="owner">qwerwhr</p>
+          </a>
+          <div class="supports" aria-label="适用：MusicFree">
+            <span class="supports-label">适用</span><span class="tag">MusicFree</span>
+          </div>
+          <p class="path">github.com/qwerwhr/musicfree-plugins</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/qwerwhr/musicfree-plugins" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/qwerwhr/musicfree-plugins">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#b45309;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/liuyunss/LX-source" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">落雪播放源</h2>
+            <p class="owner">liuyunss</p>
+          </a>
+          <div class="supports" aria-label="适用：洛雪 LX">
+            <span class="supports-label">适用</span><span class="tag">洛雪 LX</span>
+          </div>
+          <p class="path">github.com/liuyunss/LX-source</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/liuyunss/LX-source" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/liuyunss/LX-source">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#e11d48;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/ThomasBy2025/musicfree" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">MusicFree 插件</h2>
+            <p class="owner">ThomasBy2025</p>
+          </a>
+          <div class="supports" aria-label="适用：MusicFree">
+            <span class="supports-label">适用</span><span class="tag">MusicFree</span>
+          </div>
+          <p class="path">github.com/ThomasBy2025/musicfree</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/ThomasBy2025/musicfree" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/ThomasBy2025/musicfree">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#7c3aed;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/haonanren118/jiexiang-Music-Source" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">杰翔音乐源</h2>
+            <p class="owner">haonanren118</p>
+          </a>
+          <div class="supports" aria-label="适用：洛雪 LX">
+            <span class="supports-label">适用</span><span class="tag">洛雪 LX</span>
+          </div>
+          <p class="path">github.com/haonanren118/jiexiang-Music-Source</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/haonanren118/jiexiang-Music-Source" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/haonanren118/jiexiang-Music-Source">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#db2777;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/XCShey/MusicFree-plugin" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">MusicFree 插件分享</h2>
+            <p class="owner">XCShey</p>
+          </a>
+          <div class="supports" aria-label="适用：MusicFree">
+            <span class="supports-label">适用</span><span class="tag">MusicFree</span>
+          </div>
+          <p class="path">github.com/XCShey/MusicFree-plugin</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/XCShey/MusicFree-plugin" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/XCShey/MusicFree-plugin">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#0891b2;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/martin65536/z-music-plugins" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">MusicFree 插件重写版</h2>
+            <p class="owner">martin65536</p>
+          </a>
+          <div class="supports" aria-label="适用：MusicFree">
+            <span class="supports-label">适用</span><span class="tag">MusicFree</span>
+          </div>
+          <p class="path">github.com/martin65536/z-music-plugins</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/martin65536/z-music-plugins" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/martin65536/z-music-plugins">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#ea580c;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/TZB679/USEFUL-MF-PLUG-INS" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">MusicFree 插件合集</h2>
+            <p class="owner">TZB679</p>
+          </a>
+          <div class="supports" aria-label="适用：MusicFree">
+            <span class="supports-label">适用</span><span class="tag">MusicFree</span>
+          </div>
+          <p class="path">github.com/TZB679/USEFUL-MF-PLUG-INS</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/TZB679/USEFUL-MF-PLUG-INS" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/TZB679/USEFUL-MF-PLUG-INS">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#0f766e;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/a97083435/lxmusic-source" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">洛雪音源全网汇总</h2>
+            <p class="owner">a97083435</p>
+          </a>
+          <div class="supports" aria-label="适用：洛雪 LX">
+            <span class="supports-label">适用</span><span class="tag">洛雪 LX</span>
+          </div>
+          <p class="path">github.com/a97083435/lxmusic-source</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/a97083435/lxmusic-source" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/a97083435/lxmusic-source">复制链接</button>
+          </div>
+        </article>
+      </section>
+
+      <dialog class="share-dialog" id="shareDialog">
+        <h3>分享音源</h3>
+        <p>填好后会打开 GitHub 提交页，确认发送即可。站长审核后会加到卡片里。</p>
+        <label>仓库链接 *</label>
+        <input id="shareUrl" type="url" placeholder="https://github.com/作者/仓库">
+        <label>中文名（可选）</label>
+        <input id="shareName" type="text" placeholder="比如：洛雪音源">
+        <label>适用播放器</label>
+        <select id="sharePlatform">
+          <option>不确定</option><option>洛雪 LX</option><option>MusicFree</option><option>两者都支持</option>
+        </select>
+        <div class="share-actions">
+          <button class="share-cancel" type="button" id="shareCancel">取消</button>
+          <button class="share-submit" type="button" id="shareSubmit">提交分享</button>
+        </div>
+      </dialog>
+    </main>
+
+    <script>
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy");
+          var done = function () {
+            var original = btn.textContent;
+            btn.textContent = "已复制";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = original;
+              btn.classList.remove("copied");
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () { fallback(); });
+          } else {
+            fallback();
+          }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = url;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
+    </script>
+  
+<script>
+(function(){
+  document.querySelectorAll('.repo-link[href*="github.com/"]').forEach(function(link){
+    var m = link.href.match(/github\.com\/([^/]+)\/([^/?#]+)/);
+    if(!m) return;
+    var owner=m[1], repo=m[2].replace(/\.git$/,'');
+    var h = link.querySelector('.repo-name') || link;
+    var ver = document.createElement('span');
+    ver.className='latest-version';
+    setVer('最新版 …');
+    ver.title='正在查询最新版本号';
+    h.appendChild(ver);
+    var el = document.createElement('span');
+    el.className = 'repo-status';
+    el.innerHTML = '<span class="dot"></span>'; el.title='检查中…';
+    h.appendChild(el);
+    var key='repo-info:'+owner+'/'+repo;
+    function fit(){
+      var track=ver.querySelector('.lv-track');
+      if(!track) return;
+      ver.classList.remove('scrolling');
+      while(track.children.length>1) track.removeChild(track.lastChild);
+      var text=track.firstChild;
+      var avail=ver.clientWidth-20;
+      var textWidth=0;
+      if(text){
+        var range=document.createRange();
+        range.selectNodeContents(text);
+        textWidth=range.getBoundingClientRect().width;
+      }
+      if(text && avail>0 && textWidth>avail+2){
+        var copy=text.cloneNode(true);
+        copy.setAttribute('aria-hidden','true');
+        track.appendChild(copy);
+        ver.style.setProperty('--lv-duration', Math.max(4,(textWidth+28)/45)+'s');
+        ver.classList.add('scrolling');
+      }
+    }
+    function setVer(label){
+      ver.textContent='';
+      var track=document.createElement('span');
+      track.className='lv-track';
+      var text=document.createElement('span');
+      text.textContent=label;
+      track.appendChild(text);
+      ver.appendChild(track);
+      requestAnimationFrame(fit);
+    }
+    var fitTimer=null;
+    window.addEventListener('resize',function(){
+      clearTimeout(fitTimer);
+      fitTimer=setTimeout(fit,200);
+    });
+    function show(info){
+      if(info.s==='ok'){ el.className='repo-status ok'; el.title='仓库还在'; }
+      else if(info.s==='gone'){ el.className='repo-status gone'; el.title='仓库已不存在'; }
+      else { el.className='repo-status'; el.title='暂时查不到（GitHub 限流，稍后再看）'; }
+      if(info.v){ setVer('最新版 '+info.v); ver.title='最新发行版：'+info.v; }
+      else if(info.s==='gone'){ setVer('最新版 —'); ver.title='仓库已不存在'; }
+      else if(info.s==='ok'){ setVer('暂无发行版'); ver.title='这个仓库还没有发布发行版'; }
+      else { setVer('最新版 —'); ver.title='暂时查不到（GitHub 限流，稍后再看）'; }
+    }
+    function save(info){
+      show(info);
+      try{ localStorage.setItem(key, JSON.stringify({s:info.s,v:info.v||null,t:Date.now()})); }catch(e){}
+    }
+    var cached=null;
+    try{ cached=JSON.parse(localStorage.getItem(key)||'null'); }catch(e){}
+    if(cached && Date.now()-cached.t < 6*3600*1000){ show(cached); return; }
+    if(cached) show(cached);
+    var api='https://api.github.com/repos/'+owner+'/'+repo;
+    fetch(api+'/releases/latest')
+      .then(function(r){
+        if(r.status===200){
+          return r.json().then(function(d){ save({s:'ok',v:d.tag_name||d.name||null}); });
+        }
+        if(r.status!==404){ if(!cached) show({s:null,v:null}); return; }
+        // 没有最新发行版，或仓库已不存在：再查仓库本身区分
+        return fetch(api).then(function(r2){
+          if(r2.status===404){ save({s:'gone',v:null}); return; }
+          if(r2.status!==200){ if(!cached) show({s:null,v:null}); return; }
+          // 仓库还在：看看有没有预发布版
+          return fetch(api+'/releases?per_page=1').then(function(r3){
+            if(r3.status!==200){ if(!cached) show({s:null,v:null}); return; }
+            return r3.json().then(function(list){
+              var v=(list&&list.length)?(list[0].tag_name||list[0].name||null):null;
+              save({s:'ok',v:v});
+            });
+          });
+        });
+      })
+      .catch(function(){ if(!cached) show({s:null,v:null}); });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.filter-btn');
+  var cards=document.querySelectorAll('.card');
+  btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      btns.forEach(function(b){b.classList.remove('active')});
+      btn.classList.add('active');
+      var f=btn.getAttribute('data-filter');
+      cards.forEach(function(card){
+        if(f==='all'){card.hidden=false;return;}
+        var tags=card.querySelector('.supports');
+        var text=tags?tags.textContent:'';
+        // 安卓手机: 含安卓/Android 但不只是 Android TV
+        var show = f==='安卓' ? /安卓|Android(?! TV)/.test(text.replace(/Android TV/g,'').replace(/安卓\s*\d+(\.\d+)?\+?/g,'')) : text.indexOf(f)>-1;
+        card.hidden=!show;
+      });
+    });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var dlg=document.getElementById('shareDialog');
+  var openBtn=document.getElementById('shareOpen');
+  if(!dlg||!openBtn) return;
+  openBtn.addEventListener('click',function(){dlg.showModal()});
+  document.getElementById('shareCancel').addEventListener('click',function(){dlg.close()});
+  document.getElementById('shareSubmit').addEventListener('click',function(){
+    var url=document.getElementById('shareUrl').value.trim();
+    if(!url){alert('请先填仓库链接');return;}
+    var name=document.getElementById('shareName').value.trim();
+    var plat=document.getElementById('sharePlatform').value;
+    var title='网友分享音源：'+(name||url);
+    var body='仓库链接：'+url+'\n中文名：'+(name||'（未填）')+'\n适用平台：'+plat;
+    window.open('https://github.com/deng1wy/deng1wy.github.io/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body),'_blank');
+    dlg.close();
+  });
+})();
+</script>
+</body>
+</html>
