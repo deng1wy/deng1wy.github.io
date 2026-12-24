@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>红果第三方软件仓库</title>
+    <style>
+      :root {
+        --bg: #eef1f4;
+        --card: #ffffff;
+        --ink: #151a1e;
+        --muted: #5f6b74;
+        --line: #dde3e8;
+        --chip: #e7ecef;
+        --shadow: 0 1px 2px rgba(21, 26, 30, .05), 0 10px 28px -18px rgba(21, 26, 30, .35);
+        --shadow-hover: 0 2px 4px rgba(21, 26, 30, .06), 0 18px 36px -18px rgba(21, 26, 30, .4);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1114;
+          --card: #161c20;
+          --ink: #eef2f4;
+          --muted: #9aa7b0;
+          --line: #283137;
+          --chip: #212a30;
+          --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 28px -18px rgba(0, 0, 0, .8);
+          --shadow-hover: 0 2px 4px rgba(0, 0, 0, .45), 0 18px 36px -18px rgba(0, 0, 0, .9);
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Noto Sans SC", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 40px 20px 56px;
+      }
+      header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 26px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(30px, 6vw, 42px);
+        line-height: 1.15;
+        letter-spacing: .01em;
+        font-weight: 750;
+      }
+      .sub {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .count {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--chip);
+        color: var(--muted);
+        border-radius: 999px;
+        padding: 7px 13px;
+        font-size: 13.5px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .count .dot {
+        width: 7px; height: 7px; border-radius: 50%;
+        background: #2da44e;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 22px 22px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+      }
+      @media (hover: hover) {
+        .card:hover {
+          transform: translateY(-3px);
+          box-shadow: var(--shadow-hover);
+          border-color: var(--accent);
+        }
+      }
+      .card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .avatar {
+        width: 52px; height: 52px;
+        border-radius: 14px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .avatar svg { width: 27px; height: 27px; }
+      .platform {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        font-weight: 650;
+        color: var(--muted);
+        background: var(--chip);
+        border-radius: 999px;
+        padding: 5px 10px;
+      }
+      .platform svg { width: 14px; height: 14px; fill: currentColor; }
+      .repo-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        border-radius: 8px;
+      }
+      .repo-link:focus-visible, .btn:focus-visible {
+        outline: 2px solid var(--accent, #2f81f7);
+        outline-offset: 3px;
+      }
+      .repo-name {
+        margin: 0;
+        font-size: 23px;
+        font-weight: 720;
+        line-height: 1.25;
+        word-break: break-word;
+      }
+      .owner {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+      .path {
+        margin: 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13px;
+        color: var(--muted);
+        background: var(--chip);
+        border-radius: 9px;
+        padding: 9px 11px;
+        word-break: break-all;
+        line-height: 1.5;
+      }
+      .supports {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .supports-label {
+        font-size: 12.5px;
+        font-weight: 650;
+        color: var(--muted);
+        margin-right: 2px;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: var(--accent-soft);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: 12.5px;
+        font-weight: 650;
+        line-height: 1.35;
+      }
+      .tag svg {
+        width: 14px; height: 14px;
+        color: var(--accent);
+        flex: none;
+      }
+      .actions {
+        margin-top: auto;
+        display: flex;
+        gap: 10px;
+      }
+      .btn {
+        min-height: 44px;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 650;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        cursor: pointer;
+        text-decoration: none;
+        font-family: inherit;
+        padding: 0 16px;
+        transition: filter .15s ease, background .15s ease;
+      }
+      .btn-open {
+        flex: 1;
+        background: var(--accent);
+        color: #fff;
+        border: 1px solid transparent;
+      }
+      .btn-open:hover { filter: brightness(1.08); }
+      .btn-open svg { width: 15px; height: 15px; }
+      .btn-copy {
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid var(--line);
+      }
+      .btn-copy:hover { color: var(--ink); border-color: var(--muted); }
+      .btn-copy.copied { color: #2da44e; border-color: #2da44e; }
+      footer {
+        margin-top: 28px;
+        color: var(--muted);
+        font-size: 13.5px;
+        text-align: center;
+      }
+      @media (max-width: 560px) {
+        main { padding: 28px 16px 44px; }
+        .card { padding: 20px 18px 16px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card, .btn { transition: none; }
+        .card:hover { transform: none; }
+      }
+    
+    .repo-name{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .latest-version{display:inline-flex;align-items:center;flex:none;margin-left:auto;max-width:46%;overflow:hidden;white-space:nowrap;font-size:12.5px;font-weight:650;line-height:1.35;color:var(--muted);background:var(--chip);border-radius:999px;padding:4px 10px}
+    .lv-track{display:inline-flex;gap:28px;white-space:nowrap;will-change:transform}
+    .latest-version.scrolling .lv-track{animation:lv-scroll var(--lv-duration,8s) linear infinite}
+    @keyframes lv-scroll{to{transform:translateX(calc(-50% - 14px))}}
+    .repo-status{display:inline-flex;align-items:center;flex:none}
+    .repo-status .dot{width:10px;height:10px;border-radius:50%;background:#eab308;box-shadow:0 0 0 3px rgba(234,179,8,.18)}
+    .repo-status.ok .dot{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+    .repo-status.gone .dot{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.18)}
+  
+    .filters{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 4px}
+    .filter-btn{border:1px solid var(--border,#e5e7eb);background:var(--card,#fff);color:inherit;border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer}
+    .filter-btn.active{background:var(--accent,#cf222e);border-color:var(--accent,#cf222e);color:#fff}
+    .card[hidden]{display:none}
+  
+    .share-btn{margin-left:auto;border:1px solid var(--accent,#cf222e);background:var(--accent,#cf222e);color:#fff;border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer}
+    .share-dialog{border:1px solid var(--border,#e5e7eb);border-radius:16px;padding:24px;max-width:420px;width:calc(100% - 40px);background:var(--card,#fff);color:inherit}
+    .share-dialog::backdrop{background:rgba(0,0,0,.45)}
+    .share-dialog h3{margin:0 0 6px;font-size:18px}
+    .share-dialog p{color:var(--muted,#6b7280);font-size:13px;margin:0 0 14px}
+    .share-dialog label{display:block;font-size:13px;margin:12px 0 5px}
+    .share-dialog input,.share-dialog select{width:100%;padding:9px 11px;border:1px solid var(--border,#e5e7eb);border-radius:9px;background:transparent;color:inherit;font-size:14px;box-sizing:border-box}
+    .share-actions{display:flex;gap:8px;margin-top:20px}
+    .share-actions button{flex:1;padding:10px;border-radius:9px;cursor:pointer;font-size:14px}
+    .share-submit{border:1px solid var(--accent,#cf222e);background:var(--accent,#cf222e);color:#fff}
+    .share-cancel{border:1px solid var(--border,#e5e7eb);background:transparent;color:inherit}
+  </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>红果第三方软件仓库</h1>
+          <p class="sub">点开卡片，直达 GitHub 仓库。</p>
+        </div>
+        <span class="count"><span class="dot"></span>24 个仓库</span>
+      </header>
+
+      
+      <nav class="filters" aria-label="按平台筛选">
+        <button class="filter-btn active" type="button" data-filter="all">全部</button>
+        <button class="filter-btn" type="button" data-filter="Android TV">Android TV</button>
+        <button class="filter-btn" type="button" data-filter="安卓">安卓手机</button>
+        <button class="filter-btn" type="button" data-filter="Windows">Windows</button>
+        <button class="filter-btn" type="button" data-filter="macOS">macOS</button>
+        <button class="filter-btn" type="button" data-filter="iOS">iOS</button>
+        <button class="filter-btn" type="button" data-filter="Linux">Linux</button>
+        <a class="filter-btn" href="index.html" style="text-decoration:none">主页</a>
+        <a class="filter-btn" href="music.html" style="text-decoration:none">音源仓库</a>
+        <button class="share-btn" type="button" id="shareOpen">+ 分享仓库</button>
+      </nav>
+      <section class="grid" aria-label="仓库列表">
+        <article class="card" style="--accent:#cf222e;--accent-soft:rgba(207,34,46,.12)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="13" rx="2.5"/><path d="m10 9.2 4.6 2.3L10 13.8z" fill="currentColor" stroke="none"/><path d="M8.5 21.5h7"/></svg>
+            </span>
+            <span class="platform">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              GitHub
+            </span>
+          </div>
+          <a class="repo-link" href="https://github.com/tsukiyo-zero/hongguoTV" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">果映 TV</h2>
+            <p class="owner">tsukiyo-zero</p>
+          </a>
+          <div class="supports" aria-label="适用平台：Android TV（安卓 6.0 及以上）、macOS（M 芯片）">
+            <span class="supports-label">适用平台</span>
+            <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2.5"/><path d="M8.5 21.5h7"/></svg>Android TV · 安卓 6+</span>
+            <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>macOS · M 芯片</span>
+          </div>
+          <p class="path">github.com/tsukiyo-zero/hongguoTV</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/tsukiyo-zero/hongguoTV" target="_blank" rel="noopener noreferrer">
+              打开仓库
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/tsukiyo-zero/hongguoTV">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card" style="--accent:#bc4c00;--accent-soft:rgba(188,76,0,.13)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="m10 7.8 4 2.2-4 2.2z" fill="currentColor" stroke="none"/><path d="M9 20h6M12 16v4"/></svg>
+            </span>
+            <span class="platform">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              GitHub
+            </span>
+          </div>
+          <a class="repo-link" href="https://github.com/yangbin1322/hongguo-player" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">短剧播放器</h2>
+            <p class="owner">yangbin1322</p>
+          </a>
+          <div class="supports" aria-label="适用平台：Windows 10/11、macOS（Intel 与 M 芯片）">
+            <span class="supports-label">适用平台</span>
+            <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>Windows 10/11</span>
+            <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>macOS · Intel / M 芯片</span>
+          </div>
+          <p class="path">github.com/yangbin1322/hongguo-player</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/yangbin1322/hongguo-player" target="_blank" rel="noopener noreferrer">
+              打开仓库
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/yangbin1322/hongguo-player">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card" style="--accent:#0f766e;--accent-soft:rgba(15,118,110,.13)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="m10.5 9 4 2.4-4 2.4z" fill="currentColor" stroke="none"/><path d="M10.8 18.6h2.4"/></svg>
+            </span>
+            <span class="platform">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              GitHub
+            </span>
+          </div>
+          <a class="repo-link" href="https://github.com/OOIUa/hongguo-android" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">红果独立版</h2>
+            <p class="owner">OOIUa</p>
+          </a>
+          <div class="supports" aria-label="适用平台：安卓手机和平板（安卓 8.0 及以上）、Android TV 和电视盒子">
+            <span class="supports-label">适用平台</span>
+            <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M10.8 18.6h2.4"/></svg>安卓手机/平板 · 8.0+</span>
+            <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2.5"/><path d="M8.5 21.5h7"/></svg>Android TV / 盒子</span>
+          </div>
+          <p class="path">github.com/OOIUa/hongguo-android</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/OOIUa/hongguo-android" target="_blank" rel="noopener noreferrer">
+              打开仓库
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/OOIUa/hongguo-android">复制链接</button>
+          </div>
+        </article>
+
+        <article class="card" style="--accent:#cf222e;--accent-soft:rgba(207,34,46,.12)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="10" rx="2"/><rect x="16.5" y="10" width="5.5" height="11" rx="1.6"/><path d="M6 20h6"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/never88gone/THLRedGuo" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">糖葫芦Haw</h2>
+            <p class="owner">never88gone</p>
+          </a>
+          <div class="supports" aria-label="适用平台：Android、Android TV、iOS / tvOS、Windows、macOS、鸿蒙">
+            <span class="supports-label">适用平台</span><span class="tag">Android</span><span class="tag">Android TV</span><span class="tag">iOS / tvOS</span><span class="tag">Windows</span><span class="tag">macOS</span><span class="tag">鸿蒙</span>
+          </div>
+          <p class="path">github.com/never88gone/THLRedGuo</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/never88gone/THLRedGuo" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/never88gone/THLRedGuo">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#0f766e;--accent-soft:rgba(15,118,110,.13)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="13" rx="2.5"/><path d="m10 9.2 4.6 2.3L10 13.8z" fill="currentColor" stroke="none"/><path d="M8.5 21.5h7"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/aston314/hongguo-tv-releases" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">红果短剧 TV</h2>
+            <p class="owner">aston314</p>
+          </a>
+          <div class="supports" aria-label="适用平台：Android TV、webOS、Windows、macOS、Linux">
+            <span class="supports-label">适用平台</span><span class="tag">Android TV</span><span class="tag">webOS</span><span class="tag">Windows</span><span class="tag">macOS</span><span class="tag">Linux</span>
+          </div>
+          <p class="path">github.com/aston314/hongguo-tv-releases</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/aston314/hongguo-tv-releases" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/aston314/hongguo-tv-releases">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#2563eb;--accent-soft:rgba(37,99,235,.12)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="m10.5 9 4 2.4-4 2.4z" fill="currentColor" stroke="none"/><path d="M10.8 18.6h2.4"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/Erlmo/shortplay" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">龙龙短剧</h2>
+            <p class="owner">Erlmo</p>
+          </a>
+          <div class="supports" aria-label="适用平台：安卓、macOS、iOS">
+            <span class="supports-label">适用平台</span><span class="tag">安卓</span><span class="tag">macOS</span><span class="tag">iOS</span>
+          </div>
+          <p class="path">github.com/Erlmo/shortplay</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/Erlmo/shortplay" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/Erlmo/shortplay">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#7c3aed;--accent-soft:rgba(124,58,237,.12)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="m10 7.8 4 2.2-4 2.2z" fill="currentColor" stroke="none"/><path d="M9 20h6M12 16v4"/></svg>
+            </span>
+            <span class="platform">网站</span>
+          </div>
+          <a class="repo-link" href="https://shiyuemenghui.top/" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">红果桌面端</h2>
+            <p class="owner">渠道有数</p>
+          </a>
+          <div class="supports" aria-label="适用平台：Windows、macOS、Android TV">
+            <span class="supports-label">适用平台</span><span class="tag">Windows</span><span class="tag">macOS</span><span class="tag">Android TV</span>
+          </div>
+          <p class="path">shiyuemenghui.top</p>
+          <p class="path">其他入口：<a href="https://channel-ai-practice-wj.waligoraamodio288.chatgpt.site/" target="_blank" rel="noopener noreferrer">镜像站</a> · <a href="https://github.com/P5UEDGK/hongguo-desktop-releases" target="_blank" rel="noopener noreferrer">旧仓库</a></p>
+          
+          <div class="actions">
+            <a class="btn btn-open" href="https://shiyuemenghui.top/" target="_blank" rel="noopener noreferrer">打开官网</a>
+            <button class="btn btn-copy" type="button" data-copy="https://shiyuemenghui.top/">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#cf222e;--accent-soft:rgba(207,34,46,.12)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="m10 7.8 4 2.2-4 2.2z" fill="currentColor" stroke="none"/><path d="M9 20h6M12 16v4"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/kiroswu/hongguo-shortdramabox" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">短剧盒</h2>
+            <p class="owner">kiroswu</p>
+          </a>
+          <div class="supports" aria-label="适用平台：Windows、macOS、Linux">
+            <span class="supports-label">适用平台</span><span class="tag">Windows</span><span class="tag">macOS</span><span class="tag">Linux</span>
+          </div>
+          <p class="path">github.com/kiroswu/hongguo-shortdramabox</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/kiroswu/hongguo-shortdramabox" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/kiroswu/hongguo-shortdramabox">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#bc4c00;--accent-soft:rgba(188,76,0,.13)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="m10 7.8 4 2.2-4 2.2z" fill="currentColor" stroke="none"/><path d="M9 20h6M12 16v4"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/jackotom/hongguo-drama" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">红果短剧桌面版</h2>
+            <p class="owner">jackotom</p>
+          </a>
+          <div class="supports" aria-label="适用平台：Windows、macOS、Linux">
+            <span class="supports-label">适用平台</span><span class="tag">Windows</span><span class="tag">macOS</span><span class="tag">Linux</span>
+          </div>
+          <p class="path">github.com/jackotom/hongguo-drama</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/jackotom/hongguo-drama" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/jackotom/hongguo-drama">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#0f766e;--accent-soft:rgba(15,118,110,.13)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="m10 7.8 4 2.2-4 2.2z" fill="currentColor" stroke="none"/><path d="M9 20h6M12 16v4"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/liangzai-kk/hongguo-short-drama-desktop" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">红果免费短剧</h2>
+            <p class="owner">liangzai-kk</p>
+          </a>
+          <div class="supports" aria-label="适用平台：Windows">
+            <span class="supports-label">适用平台</span><span class="tag">Windows</span>
+          </div>
+          <p class="path">github.com/liangzai-kk/hongguo-short-drama-desktop</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/liangzai-kk/hongguo-short-drama-desktop" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/liangzai-kk/hongguo-short-drama-desktop">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#2563eb;--accent-soft:rgba(37,99,235,.12)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="10" rx="2"/><rect x="16.5" y="10" width="5.5" height="11" rx="1.6"/><path d="M6 20h6"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/Xanerix/guoapp" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">小果影视</h2>
+            <p class="owner">Xanerix</p>
+          </a>
+          <div class="supports" aria-label="适用平台：Android、iOS、Windows、macOS">
+            <span class="supports-label">适用平台</span><span class="tag">Android</span><span class="tag">iOS</span><span class="tag">Windows</span><span class="tag">macOS</span>
+          </div>
+          <p class="path">github.com/Xanerix/guoapp</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/Xanerix/guoapp" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/Xanerix/guoapp">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#7c3aed;--accent-soft:rgba(124,58,237,.12)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="m10 7.8 4 2.2-4 2.2z" fill="currentColor" stroke="none"/><path d="M9 20h6M12 16v4"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/SunCCity/HongGuoX" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">红果短剧 · 电脑版</h2>
+            <p class="owner">SunCCity</p>
+          </a>
+          <div class="supports" aria-label="适用平台：Windows">
+            <span class="supports-label">适用平台</span><span class="tag">Windows</span>
+          </div>
+          <p class="path">github.com/SunCCity/HongGuoX</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/SunCCity/HongGuoX" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/SunCCity/HongGuoX">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#db2777;--accent-soft:rgba(219,39,119,.12)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="13" rx="2.5"/><path d="m10 9.2 4.6 2.3L10 13.8z" fill="currentColor" stroke="none"/><path d="M8.5 21.5h7"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/N3urda/hongguoTV" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">红果 TV</h2>
+            <p class="owner">N3urda</p>
+          </a>
+          <div class="supports" aria-label="适用平台：Android TV">
+            <span class="supports-label">适用平台</span><span class="tag">Android TV</span>
+          </div>
+          <p class="path">github.com/N3urda/hongguoTV</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/N3urda/hongguoTV" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/N3urda/hongguoTV">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#bc4c00;--accent-soft:rgba(188,76,0,.13)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="13" rx="2.5"/><path d="m10 9.2 4.6 2.3L10 13.8z" fill="currentColor" stroke="none"/><path d="M8.5 21.5h7"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/pan8664716/HGTV" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">HGTV</h2>
+            <p class="owner">pan8664716</p>
+          </a>
+          <div class="supports" aria-label="适用平台：安卓手机/平板、Android TV">
+            <span class="supports-label">适用平台</span><span class="tag">安卓手机/平板</span><span class="tag">Android TV</span>
+          </div>
+          <p class="path">github.com/pan8664716/HGTV</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/pan8664716/HGTV" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/pan8664716/HGTV">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#0f766e;--accent-soft:rgba(15,118,110,.13)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="13" rx="2.5"/><path d="m10 9.2 4.6 2.3L10 13.8z" fill="currentColor" stroke="none"/><path d="M8.5 21.5h7"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/ILikeVideo/HongGuoTV" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">红果TV</h2>
+            <p class="owner">ILikeVideo</p>
+          </a>
+          <div class="supports" aria-label="适用平台：Android TV、webOS、Tizen">
+            <span class="supports-label">适用平台</span><span class="tag">Android TV</span><span class="tag">webOS</span><span class="tag">Tizen</span>
+          </div>
+          <p class="path">github.com/ILikeVideo/HongGuoTV</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/ILikeVideo/HongGuoTV" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/ILikeVideo/HongGuoTV">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#2563eb;--accent-soft:rgba(37,99,235,.12)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="m10 7.8 4 2.2-4 2.2z" fill="currentColor" stroke="none"/><path d="M9 20h6M12 16v4"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/a312354805/hongguo-desktop" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">果述 · 果子TV</h2>
+            <p class="owner">a312354805</p>
+          </a>
+          <div class="supports" aria-label="适用平台：Windows、Android TV">
+            <span class="supports-label">适用平台</span><span class="tag">Windows</span><span class="tag">Android TV</span>
+          </div>
+          <p class="path">github.com/a312354805/hongguo-desktop</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/a312354805/hongguo-desktop" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/a312354805/hongguo-desktop">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#7c3aed;--accent-soft:rgba(124,58,237,.12)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="13" rx="2.5"/><path d="m10 9.2 4.6 2.3L10 13.8z" fill="currentColor" stroke="none"/><path d="M8.5 21.5h7"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/xycvip/AppDownload" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">红果TV · 红果剧场</h2>
+            <p class="owner">xycvip</p>
+          </a>
+          <div class="supports" aria-label="适用平台：安卓手机、Android TV">
+            <span class="supports-label">适用平台</span><span class="tag">安卓手机</span><span class="tag">Android TV</span>
+          </div>
+          <p class="path">github.com/xycvip/AppDownload</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/xycvip/AppDownload" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/xycvip/AppDownload">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#db2777;--accent-soft:rgba(219,39,119,.12)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="10" rx="2"/><rect x="16.5" y="10" width="5.5" height="11" rx="1.6"/><path d="M6 20h6"/></svg>
+            </span>
+            <span class="platform">网站</span>
+          </div>
+          <a class="repo-link" href="https://mydouyin.pages.dev/" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">MyDouyin</h2>
+            <p class="owner">mydouyin.pages.dev</p>
+          </a>
+          <div class="supports" aria-label="适用平台：Windows、macOS、安卓">
+            <span class="supports-label">适用平台</span><span class="tag">Windows</span><span class="tag">macOS</span><span class="tag">安卓</span>
+          </div>
+          <p class="path">mydouyin.pages.dev</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://mydouyin.pages.dev/" target="_blank" rel="noopener noreferrer">打开网站</a>
+            <button class="btn btn-copy" type="button" data-copy="https://mydouyin.pages.dev/">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#e11d48;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="m10.5 9 4 2.4-4 2.4z" fill="currentColor" stroke="none"/><path d="M10.8 18.6h2.4"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/ILikeVideo/HongGuoMobile" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">红果Mobile</h2>
+            <p class="owner">ILikeVideo</p>
+          </a>
+          <div class="supports" aria-label="适用平台：安卓、iOS">
+            <span class="supports-label">适用平台</span><span class="tag">安卓</span><span class="tag">iOS</span>
+          </div>
+          <p class="path">github.com/ILikeVideo/HongGuoMobile</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/ILikeVideo/HongGuoMobile" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/ILikeVideo/HongGuoMobile">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#2563eb;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="m10 7.8 4 2.2-4 2.2z" fill="currentColor" stroke="none"/><path d="M9 20h6M12 16v4"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/ILikeVideo/HongGuoPC" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">红果PC</h2>
+            <p class="owner">ILikeVideo</p>
+          </a>
+          <div class="supports" aria-label="适用平台：Windows、macOS、Linux">
+            <span class="supports-label">适用平台</span><span class="tag">Windows</span><span class="tag">macOS</span><span class="tag">Linux</span>
+          </div>
+          <p class="path">github.com/ILikeVideo/HongGuoPC</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/ILikeVideo/HongGuoPC" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/ILikeVideo/HongGuoPC">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#0891b2;--accent-soft:rgba(0,0,0,.08)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="m10 7.8 4 2.2-4 2.2z" fill="currentColor" stroke="none"/><path d="M9 20h6M12 16v4"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/ILikeVideo/HongGuoWeb" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">红果Web</h2>
+            <p class="owner">ILikeVideo</p>
+          </a>
+          <div class="supports" aria-label="适用平台：Windows、macOS、Linux">
+            <span class="supports-label">适用平台</span><span class="tag">Windows</span><span class="tag">macOS</span><span class="tag">Linux</span>
+          </div>
+          <p class="path">github.com/ILikeVideo/HongGuoWeb</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/ILikeVideo/HongGuoWeb" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/ILikeVideo/HongGuoWeb">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#ea580c;--accent-soft:rgba(234,88,12,.12)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="10" rx="2"/><rect x="16.5" y="10" width="5.5" height="11" rx="1.6"/><path d="M6 20h6"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/skydeadpeng/hongguo-android-cast" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">红果 Android Cast</h2>
+            <p class="owner">skydeadpeng</p>
+          </a>
+          <div class="supports" aria-label="适用平台：安卓手机、Android TV">
+            <span class="supports-label">适用平台</span>
+            <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M10.8 18.6h2.4"/></svg>安卓手机</span>
+            <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2.5"/><path d="M8.5 21.5h7"/></svg>Android TV</span>
+          </div>
+          <p class="path">github.com/skydeadpeng/hongguo-android-cast</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/skydeadpeng/hongguo-android-cast" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/skydeadpeng/hongguo-android-cast">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#0e7490;--accent-soft:rgba(14,116,144,.12)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="m10 7.8 4 2.2-4 2.2z" fill="currentColor" stroke="none"/><path d="M9 20h6M12 16v4"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/zfdang/hongguo-open-player" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">红果开源播放器</h2>
+            <p class="owner">zfdang</p>
+          </a>
+          <div class="supports" aria-label="适用平台：Windows、macOS">
+            <span class="supports-label">适用平台</span><span class="tag">Windows</span><span class="tag">macOS</span>
+          </div>
+          <p class="path">github.com/zfdang/hongguo-open-player</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/zfdang/hongguo-open-player" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/zfdang/hongguo-open-player">复制链接</button>
+          </div>
+        </article>
+        <article class="card" style="--accent:#b45309;--accent-soft:rgba(180,83,9,.12)">
+          <div class="card-top">
+            <span class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="13" rx="2.5"/><path d="m10 9.2 4.6 2.3L10 13.8z" fill="currentColor" stroke="none"/><path d="M8.5 21.5h7"/></svg>
+            </span>
+            <span class="platform"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</span>
+          </div>
+          <a class="repo-link" href="https://github.com/jycao2/hongguoTV" target="_blank" rel="noopener noreferrer">
+            <h2 class="repo-name">红果 TV</h2>
+            <p class="owner">jycao2</p>
+          </a>
+          <div class="supports" aria-label="适用平台：Android TV（安卓 5.0 及以上）">
+            <span class="supports-label">适用平台</span>
+            <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2.5"/><path d="M8.5 21.5h7"/></svg>Android TV · 安卓 5.0+</span>
+          </div>
+          <p class="path">github.com/jycao2/hongguoTV</p>
+          <div class="actions">
+            <a class="btn btn-open" href="https://github.com/jycao2/hongguoTV" target="_blank" rel="noopener noreferrer">打开仓库</a>
+            <button class="btn btn-copy" type="button" data-copy="https://github.com/jycao2/hongguoTV">复制链接</button>
+          </div>
+        </article>
+      </section>
+    
+      <dialog class="share-dialog" id="shareDialog">
+        <h3>分享仓库</h3>
+        <p>填好后会打开 GitHub 提交页，确认发送即可。站长审核后会加到卡片里。</p>
+        <label>仓库链接 *</label>
+        <input id="shareUrl" type="url" placeholder="https://github.com/作者/仓库">
+        <label>中文名（可选）</label>
+        <input id="shareName" type="text" placeholder="比如：红果TV">
+        <label>适用平台</label>
+        <select id="sharePlatform">
+          <option>不确定</option><option>Android TV</option><option>安卓手机</option>
+          <option>Windows</option><option>macOS</option><option>iOS</option>
+          <option>Linux</option><option>多平台</option>
+        </select>
+        <div class="share-actions">
+          <button class="share-cancel" type="button" id="shareCancel">取消</button>
+          <button class="share-submit" type="button" id="shareSubmit">提交分享</button>
+        </div>
+      </dialog>
+    </main>
+
+    <script>
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var url = btn.getAttribute("data-copy");
+          var done = function () {
+            var original = btn.textContent;
+            btn.textContent = "已复制";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = original;
+              btn.classList.remove("copied");
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () { fallback(); });
+          } else {
+            fallback();
+          }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = url;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
+    </script>
+  
+<script>
+(function(){
+  document.querySelectorAll('.repo-link[href*="github.com/"]').forEach(function(link){
+    var m = link.href.match(/github\.com\/([^/]+)\/([^/?#]+)/);
+    if(!m) return;
+    var owner=m[1], repo=m[2].replace(/\.git$/,'');
+    var h = link.querySelector('.repo-name') || link;
+    var ver = document.createElement('span');
+    ver.className='latest-version';
+    setVer('最新版 …');
+    ver.title='正在查询最新版本号';
+    h.appendChild(ver);
+    var el = document.createElement('span');
+    el.className = 'repo-status';
+    el.innerHTML = '<span class="dot"></span>'; el.title='检查中…';
+    h.appendChild(el);
+    var key='repo-info:'+owner+'/'+repo;
+    function fit(){
+      var track=ver.querySelector('.lv-track');
+      if(!track) return;
+      ver.classList.remove('scrolling');
+      while(track.children.length>1) track.removeChild(track.lastChild);
+      var text=track.firstChild;
+      var avail=ver.clientWidth-20;
+      var textWidth=0;
+      if(text){
+        var range=document.createRange();
+        range.selectNodeContents(text);
+        textWidth=range.getBoundingClientRect().width;
+      }
+      if(text && avail>0 && textWidth>avail+2){
+        var copy=text.cloneNode(true);
+        copy.setAttribute('aria-hidden','true');
+        track.appendChild(copy);
+        ver.style.setProperty('--lv-duration', Math.max(4,(textWidth+28)/45)+'s');
+        ver.classList.add('scrolling');
+      }
+    }
+    function setVer(label){
+      ver.textContent='';
+      var track=document.createElement('span');
+      track.className='lv-track';
+      var text=document.createElement('span');
+      text.textContent=label;
+      track.appendChild(text);
+      ver.appendChild(track);
+      requestAnimationFrame(fit);
+    }
+    var fitTimer=null;
+    window.addEventListener('resize',function(){
+      clearTimeout(fitTimer);
+      fitTimer=setTimeout(fit,200);
+    });
+    function show(info){
+      if(info.s==='ok'){ el.className='repo-status ok'; el.title='仓库还在'; }
+      else if(info.s==='gone'){ el.className='repo-status gone'; el.title='仓库已不存在'; }
+      else { el.className='repo-status'; el.title='暂时查不到（GitHub 限流，稍后再看）'; }
+      if(info.v){ setVer('最新版 '+info.v); ver.title='最新发行版：'+info.v; }
+      else if(info.s==='gone'){ setVer('最新版 —'); ver.title='仓库已不存在'; }
+      else if(info.s==='ok'){ setVer('暂无发行版'); ver.title='这个仓库还没有发布发行版'; }
+      else { setVer('最新版 —'); ver.title='暂时查不到（GitHub 限流，稍后再看）'; }
+    }
+    function save(info){
+      show(info);
+      try{ localStorage.setItem(key, JSON.stringify({s:info.s,v:info.v||null,t:Date.now()})); }catch(e){}
+    }
+    var cached=null;
+    try{ cached=JSON.parse(localStorage.getItem(key)||'null'); }catch(e){}
+    if(cached && Date.now()-cached.t < 6*3600*1000){ show(cached); return; }
+    if(cached) show(cached);
+    var api='https://api.github.com/repos/'+owner+'/'+repo;
+    fetch(api+'/releases/latest')
+      .then(function(r){
+        if(r.status===200){
+          return r.json().then(function(d){ save({s:'ok',v:d.tag_name||d.name||null}); });
+        }
+        if(r.status!==404){ if(!cached) show({s:null,v:null}); return; }
+        // 没有最新发行版，或仓库已不存在：再查仓库本身区分
+        return fetch(api).then(function(r2){
+          if(r2.status===404){ save({s:'gone',v:null}); return; }
+          if(r2.status!==200){ if(!cached) show({s:null,v:null}); return; }
+          // 仓库还在：看看有没有预发布版
+          return fetch(api+'/releases?per_page=1').then(function(r3){
+            if(r3.status!==200){ if(!cached) show({s:null,v:null}); return; }
+            return r3.json().then(function(list){
+              var v=(list&&list.length)?(list[0].tag_name||list[0].name||null):null;
+              save({s:'ok',v:v});
+            });
+          });
+        });
+      })
+      .catch(function(){ if(!cached) show({s:null,v:null}); });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.filter-btn');
+  var cards=document.querySelectorAll('.card');
+  btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      btns.forEach(function(b){b.classList.remove('active')});
+      btn.classList.add('active');
+      var f=btn.getAttribute('data-filter');
+      cards.forEach(function(card){
+        if(f==='all'){card.hidden=false;return;}
+        var tags=card.querySelector('.supports');
+        var text=tags?tags.textContent:'';
+        // 安卓手机: 含安卓/Android 但不只是 Android TV
+        var show = f==='安卓' ? /安卓|Android(?! TV)/.test(text.replace(/Android TV/g,'').replace(/安卓\s*\d+(\.\d+)?\+?/g,'')) : text.indexOf(f)>-1;
+        card.hidden=!show;
+      });
+    });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var dlg=document.getElementById('shareDialog');
+  var openBtn=document.getElementById('shareOpen');
+  if(!dlg||!openBtn) return;
+  openBtn.addEventListener('click',function(){dlg.showModal()});
+  document.getElementById('shareCancel').addEventListener('click',function(){dlg.close()});
+  document.getElementById('shareSubmit').addEventListener('click',function(){
+    var url=document.getElementById('shareUrl').value.trim();
+    if(!url){alert('请先填仓库链接');return;}
+    var name=document.getElementById('shareName').value.trim();
+    var plat=document.getElementById('sharePlatform').value;
+    var title='网友分享仓库：'+(name||url);
+    var body='仓库链接：'+url+'\n中文名：'+(name||'（未填）')+'\n适用平台：'+plat;
+    window.open('https://github.com/deng1wy/deng1wy.github.io/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body),'_blank');
+    dlg.close();
+  });
+})();
+</script>
+</body>
+</html>
