@@ -1,0 +1,197 @@
+{
+ "updated_at": "2026-12-25T16:21:40+00:00",
+ "repos": {
+  "tsukiyo-zero/hongguoTV": {
+   "s": "ok",
+   "v": "kotlin-v0.1.47"
+  },
+  "yangbin1322/hongguo-player": {
+   "s": "ok",
+   "v": "v1.2.40"
+  },
+  "OOIUa/hongguo-android": {
+   "s": "ok",
+   "v": "v0.9.3"
+  },
+  "never88gone/THLRedGuo": {
+   "s": "ok",
+   "v": "v1.0.0"
+  },
+  "aston314/hongguo-tv-releases": {
+   "s": "ok",
+   "v": "v0.2.202"
+  },
+  "Erlmo/shortplay": {
+   "s": "ok",
+   "v": "3.2.23"
+  },
+  "kiroswu/hongguo-shortdramabox": {
+   "s": "ok",
+   "v": "v0.10.0"
+  },
+  "jackotom/hongguo-drama": {
+   "s": "ok",
+   "v": "v10.4.4"
+  },
+  "liangzai-kk/hongguo-short-drama-desktop": {
+   "s": "ok",
+   "v": "v0.1.17"
+  },
+  "Xanerix/guoapp": {
+   "s": "ok",
+   "v": "app-v2.0.6-118"
+  },
+  "SunCCity/HongGuoX": {
+   "s": "ok",
+   "v": "version1.3.0"
+  },
+  "N3urda/hongguoTV": {
+   "s": "ok",
+   "v": "kotlin-v0.16.37"
+  },
+  "pan8664716/HGTV": {
+   "s": "ok",
+   "v": "1.4.3"
+  },
+  "ILikeVideo/HongGuoTV": {
+   "s": "ok",
+   "v": "v2.0.110"
+  },
+  "a312354805/hongguo-desktop": {
+   "s": "ok",
+   "v": "v1.1.78"
+  },
+  "xycvip/AppDownload": {
+   "s": "ok",
+   "v": "hongguotv-v2.3.2"
+  },
+  "ILikeVideo/HongGuoMobile": {
+   "s": "ok",
+   "v": "v0.1.60"
+  },
+  "ILikeVideo/HongGuoPC": {
+   "s": "ok",
+   "v": "v0.1.51"
+  },
+  "ILikeVideo/HongGuoWeb": {
+   "s": "ok",
+   "v": "v1.0.3"
+  },
+  "skydeadpeng/hongguo-android-cast": {
+   "s": "ok",
+   "v": "v0.13.38"
+  },
+  "zfdang/hongguo-open-player": {
+   "s": "ok",
+   "v": "v1.17.0"
+  },
+  "jycao2/hongguoTV": {
+   "s": "ok",
+   "v": "kotlin-v0.37.8-build.77"
+  },
+  "pdone/lx-music-source": {
+   "s": "ok",
+   "v": null
+  },
+  "guoyue2010/lxmusic-": {
+   "s": "ok",
+   "v": "V261225"
+  },
+  "Huibq/keep-alive": {
+   "s": "ok",
+   "v": null
+  },
+  "Macrohard0001/lx-ikun-music-sources": {
+   "s": "ok",
+   "v": "V261008"
+  },
+  "xxnuo/MusicFreePluginsHub": {
+   "s": "ok",
+   "v": null
+  },
+  "maotoumao/MusicFreePlugins": {
+   "s": "ok",
+   "v": null
+  },
+  "wzh15802/lxmusic": {
+   "s": "ok",
+   "v": null
+  },
+  "ZxwyWebSite/lx-source": {
+   "s": "ok",
+   "v": "vv1.0.3.0622"
+  },
+  "skxingyu/lx_music-": {
+   "s": "ok",
+   "v": null
+  },
+  "xzh767/lxmusic-source-all": {
+   "s": "ok",
+   "v": null
+  },
+  "hebijunge/musicfree-plugins": {
+   "s": "ok",
+   "v": null
+  },
+  "cdyUuu/lx-music-xinghai-source": {
+   "s": "ok",
+   "v": "v2.3.12"
+  },
+  "piko017/-LX-luoxue_yinyuan": {
+   "s": "ok",
+   "v": null
+  },
+  "qwerwhr/musicfree-plugins": {
+   "s": "ok",
+   "v": null
+  },
+  "liuyunss/LX-source": {
+   "s": "ok",
+   "v": null
+  },
+  "ThomasBy2025/musicfree": {
+   "s": "ok",
+   "v": null
+  },
+  "haonanren118/jiexiang-Music-Source": {
+   "s": "ok",
+   "v": "v2.4.4"
+  },
+  "XCShey/MusicFree-plugin": {
+   "s": "ok",
+   "v": "0.1"
+  },
+  "martin65536/z-music-plugins": {
+   "s": "ok",
+   "v": null
+  },
+  "TZB679/USEFUL-MF-PLUG-INS": {
+   "s": "ok",
+   "v": "2606"
+  },
+  "a97083435/lxmusic-source": {
+   "s": "ok",
+   "v": null
+  },
+  "laosunmaker/New_lxmusic_source": {
+   "s": "ok",
+   "v": null
+  },
+  "wangshiyulin/LXmusic-source": {
+   "s": "ok",
+   "v": null
+  },
+  "Szhgege/LX-Listen": {
+   "s": "ok",
+   "v": null
+  },
+  "7878gyc/gdstudio-lx-source": {
+   "s": "ok",
+   "v": null
+  },
+  "cc2415/lx-custom-music-source": {
+   "s": "ok",
+   "v": null
+  }
+ }
+}

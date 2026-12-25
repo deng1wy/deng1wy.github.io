@@ -862,10 +862,15 @@
   
 <script>
 (function(){
+  // 红绿灯与最新版本号读同站 status.json（GitHub Actions 每 6 小时生成），
+  // 不再由访客浏览器逐张直连 api.github.com，避免未登录限流大面积黄灯。
+  var statusPromise = fetch('status.json', {cache:'no-cache'})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .catch(function(){ return null; });
   document.querySelectorAll('.repo-link[href*="github.com/"]').forEach(function(link){
     var m = link.href.match(/github\.com\/([^/]+)\/([^/?#]+)/);
     if(!m) return;
-    var owner=m[1], repo=m[2].replace(/\.git$/,'');
+    var key=m[1]+'/'+m[2].replace(/\.git$/,'');
     var h = link.querySelector('.repo-name') || link;
     var ver = document.createElement('span');
     ver.className='latest-version';
@@ -876,7 +881,6 @@
     el.className = 'repo-status';
     el.innerHTML = '<span class="dot"></span>'; el.title='检查中…';
     h.appendChild(el);
-    var key='repo-info:'+owner+'/'+repo;
     function fit(){
       var track=ver.querySelector('.lv-track');
       if(!track) return;
@@ -914,44 +918,17 @@
       fitTimer=setTimeout(fit,200);
     });
     function show(info){
-      if(info.s==='ok'){ el.className='repo-status ok'; el.title='仓库还在'; }
-      else if(info.s==='gone'){ el.className='repo-status gone'; el.title='仓库已不存在'; }
-      else { el.className='repo-status'; el.title='暂时查不到（GitHub 限流，稍后再看）'; }
-      if(info.v){ setVer('最新版 '+info.v); ver.title='最新发行版：'+info.v; }
-      else if(info.s==='gone'){ setVer('最新版 —'); ver.title='仓库已不存在'; }
-      else if(info.s==='ok'){ setVer('暂无发行版'); ver.title='这个仓库还没有发布发行版'; }
-      else { setVer('最新版 —'); ver.title='暂时查不到（GitHub 限流，稍后再看）'; }
+      if(info && info.s==='ok'){ el.className='repo-status ok'; el.title='仓库还在'; }
+      else if(info && info.s==='gone'){ el.className='repo-status gone'; el.title='仓库已不存在'; }
+      else { el.className='repo-status'; el.title='暂时查不到，稍后再看'; }
+      if(info && info.v){ setVer('最新版 '+info.v); ver.title='最新发行版：'+info.v; }
+      else if(info && info.s==='gone'){ setVer('最新版 —'); ver.title='仓库已不存在'; }
+      else if(info && info.s==='ok'){ setVer('暂无发行版'); ver.title='这个仓库还没有发布发行版'; }
+      else { setVer('最新版 —'); ver.title='暂时查不到，稍后再看'; }
     }
-    function save(info){
-      show(info);
-      try{ localStorage.setItem(key, JSON.stringify({s:info.s,v:info.v||null,t:Date.now()})); }catch(e){}
-    }
-    var cached=null;
-    try{ cached=JSON.parse(localStorage.getItem(key)||'null'); }catch(e){}
-    if(cached && Date.now()-cached.t < 6*3600*1000){ show(cached); return; }
-    if(cached) show(cached);
-    var api='https://api.github.com/repos/'+owner+'/'+repo;
-    fetch(api+'/releases/latest')
-      .then(function(r){
-        if(r.status===200){
-          return r.json().then(function(d){ save({s:'ok',v:d.tag_name||d.name||null}); });
-        }
-        if(r.status!==404){ if(!cached) show({s:null,v:null}); return; }
-        // 没有最新发行版，或仓库已不存在：再查仓库本身区分
-        return fetch(api).then(function(r2){
-          if(r2.status===404){ save({s:'gone',v:null}); return; }
-          if(r2.status!==200){ if(!cached) show({s:null,v:null}); return; }
-          // 仓库还在：看看有没有预发布版
-          return fetch(api+'/releases?per_page=1').then(function(r3){
-            if(r3.status!==200){ if(!cached) show({s:null,v:null}); return; }
-            return r3.json().then(function(list){
-              var v=(list&&list.length)?(list[0].tag_name||list[0].name||null):null;
-              save({s:'ok',v:v});
-            });
-          });
-        });
-      })
-      .catch(function(){ if(!cached) show({s:null,v:null}); });
+    statusPromise.then(function(data){
+      show(data && data.repos ? data.repos[key] : null);
+    });
   });
 })();
 </script>
