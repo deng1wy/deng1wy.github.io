@@ -1,0 +1,28 @@
+name: 更新仓库状态
+on:
+  schedule:
+    - cron: "17 */6 * * *" # 每 6 小时，和现在页面 6 小时缓存的新鲜度一致
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: update-status
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 生成 status.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update-status.py
+      - name: 有变化才提交
+        run: |
+          if git diff --quiet -- status.json; then
+            echo "状态没变化，不提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.json
+          git commit -m "更新仓库红绿灯与最新版本号"
+          git push
