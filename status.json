@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-25T16:21:40+00:00",
+ "updated_at": "2026-12-26T08:44:48+00:00",
  "repos": {
   "tsukiyo-zero/hongguoTV": {
    "s": "ok",
-   "v": "kotlin-v0.1.47"
+   "v": "kotlin-v0.1.49"
   },
   "yangbin1322/hongguo-player": {
    "s": "ok",
@@ -19,7 +19,7 @@
   },
   "aston314/hongguo-tv-releases": {
    "s": "ok",
-   "v": "v0.2.202"
+   "v": "v0.2.205"
   },
   "Erlmo/shortplay": {
    "s": "ok",
@@ -31,7 +31,7 @@
   },
   "jackotom/hongguo-drama": {
    "s": "ok",
-   "v": "v10.4.4"
+   "v": "v10.4.8"
   },
   "liangzai-kk/hongguo-short-drama-desktop": {
    "s": "ok",
@@ -79,7 +79,7 @@
   },
   "skydeadpeng/hongguo-android-cast": {
    "s": "ok",
-   "v": "v0.13.38"
+   "v": "v0.1.62"
   },
   "zfdang/hongguo-open-player": {
    "s": "ok",
@@ -88,6 +88,14 @@
   "jycao2/hongguoTV": {
    "s": "ok",
    "v": "kotlin-v0.37.8-build.77"
+  },
+  "OOIUa/hongguo-ios": {
+   "s": "ok",
+   "v": "v0.2.2"
+  },
+  "deepfry666/jvideo": {
+   "s": "ok",
+   "v": "v0.17.0"
   },
   "pdone/lx-music-source": {
    "s": "ok",
@@ -190,6 +198,26 @@
    "v": null
   },
   "cc2415/lx-custom-music-source": {
+   "s": "ok",
+   "v": null
+  },
+  "kayee0212/lx-music-yinyuan": {
+   "s": "ok",
+   "v": null
+  },
+  "wangxanshen/lx-music-source": {
+   "s": "ok",
+   "v": null
+  },
+  "LXJ-George666/LXMusic-Yinyuan": {
+   "s": "ok",
+   "v": null
+  },
+  "nkolp/Sound-source-for-all": {
+   "s": "ok",
+   "v": "1.0.0.5"
+  },
+  "Lingeng27/lx-music-1010-source": {
    "s": "ok",
    "v": null
   }
