@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T05:37:35+00:00",
+ "updated_at": "2026-12-27T03:10:53+00:00",
  "repos": {
   "tsukiyo-zero/hongguoTV": {
    "s": "ok",
@@ -31,7 +31,7 @@
   },
   "jackotom/hongguo-drama": {
    "s": "ok",
-   "v": "v10.4.9"
+   "v": "v10.4.8"
   },
   "liangzai-kk/hongguo-short-drama-desktop": {
    "s": "ok",
@@ -83,7 +83,7 @@
   },
   "zfdang/hongguo-open-player": {
    "s": "ok",
-   "v": "v1.18.1"
+   "v": "v1.17.0"
   },
   "jycao2/hongguoTV": {
    "s": "ok",
@@ -218,6 +218,22 @@
    "v": "1.0.0.5"
   },
   "Lingeng27/lx-music-1010-source": {
+   "s": "ok",
+   "v": null
+  },
+  "baiji6/molanyinyueyuan": {
+   "s": "ok",
+   "v": null
+  },
+  "dialen2/lx-music-source": {
+   "s": "ok",
+   "v": null
+  },
+  "lukaizj/musicfree-plugins": {
+   "s": "ok",
+   "v": null
+  },
+  "ZONGZI-000/zongzi-musicfree-plugin": {
    "s": "ok",
    "v": null
   }
