@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T03:10:53+00:00",
+ "updated_at": "2026-12-27T06:30:42+00:00",
  "repos": {
   "tsukiyo-zero/hongguoTV": {
    "s": "ok",
@@ -20,10 +20,6 @@
   "aston314/hongguo-tv-releases": {
    "s": "ok",
    "v": "v0.2.206"
-  },
-  "Erlmo/shortplay": {
-   "s": "gone",
-   "v": null
   },
   "kiroswu/hongguo-shortdramabox": {
    "s": "ok",
