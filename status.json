@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-27T13:05:54+00:00",
+ "updated_at": "2026-12-27T22:11:01+00:00",
  "repos": {
   "tsukiyo-zero/hongguoTV": {
    "s": "ok",
@@ -51,7 +51,7 @@
   },
   "ILikeVideo/HongGuoTV": {
    "s": "ok",
-   "v": "v2.0.110"
+   "v": "v2.0.118"
   },
   "a312354805/hongguo-desktop": {
    "s": "ok",
@@ -99,7 +99,7 @@
   },
   "guoyue2010/lxmusic-": {
    "s": "ok",
-   "v": "V261226"
+   "v": "V261227"
   },
   "Huibq/keep-alive": {
    "s": "ok",
