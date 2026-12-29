@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T14:56:38+00:00",
+ "updated_at": "2026-12-29T23:30:59+00:00",
  "repos": {
   "tsukiyo-zero/hongguoTV": {
    "s": "ok",
@@ -59,7 +59,7 @@
   },
   "xycvip/AppDownload": {
    "s": "ok",
-   "v": "hongguotv-v2.3.4"
+   "v": "hongguotv-v2.3.5"
   },
   "ILikeVideo/HongGuoMobile": {
    "s": "ok",
@@ -235,7 +235,7 @@
   },
   "xiajiajun516/MusicFreePlugins": {
    "s": "ok",
-   "v": "v4.1.4"
+   "v": "v4.1.6"
   }
  }
 }
