@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-29T23:30:59+00:00",
+ "updated_at": "2026-12-30T06:10:45+00:00",
  "repos": {
   "tsukiyo-zero/hongguoTV": {
    "s": "ok",
-   "v": "kotlin-v0.2.0"
+   "v": "kotlin-v0.2.1"
   },
   "yangbin1322/hongguo-player": {
    "s": "ok",
@@ -19,7 +19,7 @@
   },
   "aston314/hongguo-tv-releases": {
    "s": "ok",
-   "v": "v0.2.211"
+   "v": "v0.2.212"
   },
   "kiroswu/hongguo-shortdramabox": {
    "s": "ok",
@@ -27,7 +27,7 @@
   },
   "jackotom/hongguo-drama": {
    "s": "ok",
-   "v": "v10.6.1"
+   "v": "v10.6.2"
   },
   "liangzai-kk/hongguo-short-drama-desktop": {
    "s": "ok",
@@ -43,7 +43,7 @@
   },
   "N3urda/hongguoTV": {
    "s": "ok",
-   "v": "kotlin-v0.16.38"
+   "v": "kotlin-v0.16.40"
   },
   "pan8664716/HGTV": {
    "s": "ok",
