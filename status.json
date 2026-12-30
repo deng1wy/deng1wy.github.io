@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30T14:12:41+00:00",
+ "updated_at": "2026-12-30T23:34:45+00:00",
  "repos": {
   "tsukiyo-zero/hongguoTV": {
    "s": "ok",
@@ -27,11 +27,11 @@
   },
   "jackotom/hongguo-drama": {
    "s": "ok",
-   "v": "v10.6.4"
+   "v": "v10.6.5"
   },
   "liangzai-kk/hongguo-short-drama-desktop": {
    "s": "ok",
-   "v": "v0.1.17"
+   "v": "v0.1.18"
   },
   "Xanerix/guoapp": {
    "s": "ok",
@@ -91,7 +91,19 @@
   },
   "deepfry666/jvideo": {
    "s": "ok",
-   "v": "v0.20.0"
+   "v": "v0.21.0"
+  },
+  "81199000/GuoDuo": {
+   "s": "ok",
+   "v": "v2.3"
+  },
+  "81199000/GuoDuo-TV": {
+   "s": "ok",
+   "v": "v2.2"
+  },
+  "81199000/GuoDuo-Android": {
+   "s": "ok",
+   "v": "v2.3.0"
   },
   "pdone/lx-music-source": {
    "s": "ok",
@@ -254,18 +266,6 @@
    "v": null
   },
   "zzy6-a/lx-source": {
-   "s": "ok",
-   "v": null
-  },
-  "81199000/GuoDuo": {
-   "s": "ok",
-   "v": null
-  },
-  "81199000/GuoDuo-TV": {
-   "s": "ok",
-   "v": null
-  },
-  "81199000/GuoDuo-Android": {
    "s": "ok",
    "v": null
   }
