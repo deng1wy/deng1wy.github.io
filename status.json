@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T06:10:18+00:00",
+ "updated_at": "2026-12-31T14:25:06+00:00",
  "repos": {
   "tsukiyo-zero/hongguoTV": {
    "s": "ok",
@@ -27,7 +27,7 @@
   },
   "jackotom/hongguo-drama": {
    "s": "ok",
-   "v": "v10.6.7"
+   "v": "v10.7.1"
   },
   "liangzai-kk/hongguo-short-drama-desktop": {
    "s": "ok",
@@ -43,7 +43,7 @@
   },
   "N3urda/hongguoTV": {
    "s": "ok",
-   "v": "kotlin-v0.16.40"
+   "v": "kotlin-v0.16.43"
   },
   "pan8664716/HGTV": {
    "s": "ok",
@@ -59,7 +59,7 @@
   },
   "xycvip/AppDownload": {
    "s": "ok",
-   "v": "hongguotv-v2.3.5"
+   "v": "hongguotv-v2.3.6"
   },
   "ILikeVideo/HongGuoMobile": {
    "s": "ok",
@@ -95,7 +95,7 @@
   },
   "81199000/GuoDuo": {
    "s": "ok",
-   "v": "v2.3"
+   "v": "v2.4"
   },
   "81199000/GuoDuo-TV": {
    "s": "ok",
@@ -103,7 +103,7 @@
   },
   "81199000/GuoDuo-Android": {
    "s": "ok",
-   "v": "v2.3.0"
+   "v": "v2.4.0"
   },
   "pdone/lx-music-source": {
    "s": "ok",
