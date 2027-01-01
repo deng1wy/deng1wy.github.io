@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T23:31:02+00:00",
+ "updated_at": "2027-01-01T06:45:13+00:00",
  "repos": {
   "tsukiyo-zero/hongguoTV": {
    "s": "ok",
@@ -27,7 +27,7 @@
   },
   "jackotom/hongguo-drama": {
    "s": "ok",
-   "v": "v10.7.2"
+   "v": "v10.7.4"
   },
   "liangzai-kk/hongguo-short-drama-desktop": {
    "s": "ok",
@@ -104,6 +104,18 @@
   "81199000/GuoDuo-Android": {
    "s": "ok",
    "v": "v2.4.0"
+  },
+  "lyswhut/lx-music-desktop": {
+   "s": "ok",
+   "v": "v2.12.7"
+  },
+  "lyswhut/lx-music-mobile": {
+   "s": "ok",
+   "v": "v1.9.4"
+  },
+  "maotoumao/MusicFree": {
+   "s": "ok",
+   "v": "v1.0.2"
   },
   "pdone/lx-music-source": {
    "s": "ok",
@@ -278,18 +290,6 @@
    "v": "v0.3.0"
   },
   "linuxwff789/multi-source.js": {
-   "s": "ok",
-   "v": null
-  },
-  "lyswhut/lx-music-desktop": {
-   "s": "ok",
-   "v": null
-  },
-  "lyswhut/lx-music-mobile": {
-   "s": "ok",
-   "v": null
-  },
-  "maotoumao/MusicFree": {
    "s": "ok",
    "v": null
   }
