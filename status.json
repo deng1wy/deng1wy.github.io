@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T06:45:13+00:00",
+ "updated_at": "2027-01-01T19:47:03+00:00",
  "repos": {
   "tsukiyo-zero/hongguoTV": {
    "s": "ok",
@@ -19,7 +19,7 @@
   },
   "aston314/hongguo-tv-releases": {
    "s": "ok",
-   "v": "v0.2.214"
+   "v": "v0.2.218"
   },
   "kiroswu/hongguo-shortdramabox": {
    "s": "ok",
@@ -27,7 +27,7 @@
   },
   "jackotom/hongguo-drama": {
    "s": "ok",
-   "v": "v10.7.4"
+   "v": "v10.7.7"
   },
   "liangzai-kk/hongguo-short-drama-desktop": {
    "s": "ok",
@@ -51,7 +51,7 @@
   },
   "ILikeVideo/HongGuoTV": {
    "s": "ok",
-   "v": "v2.0.129"
+   "v": "v2.0.133"
   },
   "a312354805/hongguo-desktop": {
    "s": "ok",
@@ -79,7 +79,7 @@
   },
   "zfdang/hongguo-open-player": {
    "s": "ok",
-   "v": "v1.19.0"
+   "v": "v1.19.1"
   },
   "jycao2/hongguoTV": {
    "s": "ok",
@@ -107,11 +107,11 @@
   },
   "lyswhut/lx-music-desktop": {
    "s": "ok",
-   "v": "v2.12.7"
+   "v": "v2.12.8"
   },
   "lyswhut/lx-music-mobile": {
    "s": "ok",
-   "v": "v1.9.4"
+   "v": "v1.9.5"
   },
   "maotoumao/MusicFree": {
    "s": "ok",
