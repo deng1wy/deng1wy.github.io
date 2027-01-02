@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T19:47:03+00:00",
+ "updated_at": "2027-01-02T06:00:10+00:00",
  "repos": {
   "tsukiyo-zero/hongguoTV": {
    "s": "ok",
@@ -19,7 +19,7 @@
   },
   "aston314/hongguo-tv-releases": {
    "s": "ok",
-   "v": "v0.2.218"
+   "v": "v0.2.221"
   },
   "kiroswu/hongguo-shortdramabox": {
    "s": "ok",
@@ -27,7 +27,7 @@
   },
   "jackotom/hongguo-drama": {
    "s": "ok",
-   "v": "v10.7.7"
+   "v": "v10.8.0"
   },
   "liangzai-kk/hongguo-short-drama-desktop": {
    "s": "ok",
@@ -35,7 +35,7 @@
   },
   "Xanerix/guoapp": {
    "s": "ok",
-   "v": "app-v2.0.6-118"
+   "v": "app-v2.0.7-119"
   },
   "SunCCity/HongGuoX": {
    "s": "ok",
@@ -75,7 +75,7 @@
   },
   "skydeadpeng/hongguo-android-cast": {
    "s": "ok",
-   "v": "v0.1.62"
+   "v": "v0.1.63"
   },
   "zfdang/hongguo-open-player": {
    "s": "ok",
